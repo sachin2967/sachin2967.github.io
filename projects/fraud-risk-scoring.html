@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud Risk Scoring · Sachin Yadav</title>
+<meta name="description" content="Case study: chronological fraud benchmark at a 0.12% base rate and a restart-safe scoring API. Tuned LightGBM cut false alerts from 46 to 10 at the same recall.">
+<link rel="canonical" href="https://sachinyadav.me/projects/fraud-risk-scoring.html">
+<meta property="og:title" content="Fraud Risk Scoring · Case study">
+<meta property="og:description" content="Same 39 of 52 frauds caught with 10 false alerts instead of 46, on a held-out time window.">
+<meta property="og:image" content="https://sachinyadav.me/og.png">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Sachin Yadav</a>
+    <nav><a href="/#projects">← All projects</a></nav>
+  </div>
+</header>
+
+<main class="wrap cs">
+  <p class="eyebrow">Case study · Applied ML + ML engineering</p>
+  <h1>Fraud Risk Scoring Pipeline</h1>
+  <p class="lede">Finding 52 frauds among 42,721 transactions without drowning reviewers in false alerts, then serving the model so that every decision survives retries and restarts.</p>
+
+  <dl class="stats cs-stats">
+    <div><dt>46 → 10</dt><dd>false alerts at the same 39/52 frauds caught</dd></div>
+    <div><dt>0.743</dt><dd>test average precision (prevalence 0.0012)</dd></div>
+    <div><dt>1.8 ms</dt><dd>p95 in-process scoring incl. explanation</dd></div>
+  </dl>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Card fraud is rare (0.12% of transactions here), so accuracy and even ROC-AUC look excellent for almost any model. What matters operationally is how many real frauds you catch for each alert a human has to review. I framed the work around that trade-off and around a question most portfolio projects skip: <em>what happens to a decision once the model makes it?</em></p>
+  </section>
+
+  <section>
+    <h2>Data and evaluation design</h2>
+    <ul>
+      <li><b>Data:</b> the public ULB/Worldline card-fraud dataset (OpenML 1597, checksum-verified), two days of anonymized 2013 transactions.</li>
+      <li><b>Chronological 70/15/15 split.</b> Time is used only for ordering, never as a feature. Model and threshold are chosen on validation; the test window is held back.</li>
+      <li><b>Metrics that respect the base rate:</b> average precision reported against prevalence, plus ROC-AUC, Brier score, the confusion matrix and bootstrap confidence intervals.</li>
+      <li><b>Promotion gate:</b> a challenger only replaces the champion if it wins on validation data, with a paired bootstrap interval on the gain.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Modeling</h2>
+    <p>v1 was a standardized, class-weighted logistic regression. v2 is LightGBM tuned with Optuna across expanding time-series folds, Platt-calibrated, with exact TreeSHAP reason codes for every score. Runs are logged with parameters, fold metrics and git commit, and a small registry pins artifact hashes so promotion and rollback are atomic.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Held-out test window</th><th>v1 LogReg</th><th>v2 LightGBM</th></tr></thead>
+      <tbody>
+        <tr><td>Average precision (95% CI)</td><td>0.708 (0.58–0.85)</td><td><b>0.743</b> (0.63–0.85)</td></tr>
+        <tr><td>Frauds caught at validation-chosen threshold</td><td>39 / 52</td><td>39 / 52</td></tr>
+        <tr><td>False alerts</td><td>46</td><td><b>10</b></td></tr>
+        <tr><td>Precision</td><td>0.459</td><td><b>0.796</b></td></tr>
+        <tr><td>Validation AP gain vs champion</td><td>—</td><td>+0.031 (+0.005, +0.067)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figure>
+      <img src="img/fraud-v2_operating_point.png" alt="Bar chart comparing v1 and v2 test outcomes at their validation-selected thresholds: both catch 39 frauds, v2 raises 10 false alerts versus 46." loading="lazy" width="1050" height="540">
+      <figcaption>Test outcomes at each model's validation-selected threshold.</figcaption>
+    </figure>
+    <div class="fig-row">
+      <figure>
+        <img src="img/fraud-v2_precision_recall.png" alt="Precision-recall curves for v1 and v2 on the test window." loading="lazy" width="900" height="630">
+        <figcaption>Precision–recall on the test window.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/fraud-v2_feature_importance.png" alt="Feature importance for the v2 LightGBM model." loading="lazy" width="900" height="630">
+        <figcaption>Global feature importance (v2).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Serving: decisions as durable records</h2>
+    <ul>
+      <li>Every score is committed to a SQLite ledger <em>before</em> the API acknowledges it.</li>
+      <li>Retrying with the same ID and payload returns the original decision; reusing an ID with a different payload returns <code>409</code>.</li>
+      <li>Labels arrive later with a declared source and are attributed to the original decision, then exported in bounded cohorts to my <a href="https://github.com/sachin2967/model-monitoring-drift-platform">monitoring platform</a>.</li>
+      <li>Production mode requires an operator key, a trusted model SHA-256 and persistent state; the container runs as non-root.</li>
+    </ul>
+    <p>An authenticated local replay (300 requests, concurrency 4) ran at about 69 req/s with P95 178 ms, and predictions and labels survived a forced process restart. That <b>missed my 50 ms P95 target</b>; durable writes dominate, which is the next thing to optimize.</p>
+    <figure>
+      <img src="img/fraud-fraud-scoring-demo.png" alt="Streamlit dashboard for scoring a transaction and viewing the decision and reason codes." loading="lazy" width="1390" height="1280">
+      <figcaption>Local dashboard for scoring and inspecting decisions.</figcaption>
+    </figure>
+  </section>
+
+  <section class="callout">
+    <h2>What this does not show</h2>
+    <p>The data is from 2013 with anonymized features, so nothing here validates current payment behavior or real monetary losses. The 20:1 miss-to-false-alert cost is an assumption. The test window had been inspected in earlier reports, so the v2 test figures are a re-evaluation; promotion rests on the validation gate, and the AP intervals overlap. The service is a single-host pilot, not a production system.</p>
+  </section>
+
+  <section>
+    <h2>Stack</h2>
+    <p class="stack-line">Python · LightGBM · scikit-learn · Optuna · SHAP · FastAPI · SQLite · Streamlit · Docker · GitHub Actions</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/sachin2967/fraud-risk-scoring-pipeline" target="_blank" rel="noopener">Code &amp; full report</a>
+      <a class="btn" href="https://github.com/sachin2967/fraud-risk-scoring-pipeline/blob/master/docs/MODEL_CARD.md" target="_blank" rel="noopener">Model card</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>© 2026 Sachin Yadav</span>
+  <a href="/projects/seller-quality.html">Next: Seller Quality Intelligence →</a>
+</footer>
+</body>
+</html>

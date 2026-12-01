@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sachinyadav.me/sitemap.xml

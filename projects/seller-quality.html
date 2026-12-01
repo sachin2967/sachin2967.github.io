@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller Quality Intelligence · Sachin Yadav</title>
+<meta name="description" content="Case study: point-in-time seller features and temporal validation on Olist marketplace data, including the leakage fix that changed which sellers count as unseen.">
+<link rel="canonical" href="https://sachinyadav.me/projects/seller-quality.html">
+<meta property="og:title" content="Seller Quality Intelligence · Case study">
+<meta property="og:description" content="Temporal validation on marketplace data: 0.812 average precision vs 0.604 prevalence on a future holdout of 961 sellers.">
+<meta property="og:image" content="https://sachinyadav.me/og.png">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Sachin Yadav</a>
+    <nav><a href="/#projects">← All projects</a></nav>
+  </div>
+</header>
+
+<main class="wrap cs">
+  <p class="eyebrow">Case study · Applied data science</p>
+  <h1>Seller Quality Intelligence</h1>
+  <p class="lede">Which marketplace sellers are heading for late deliveries, cancellations and bad reviews, judged using only what was knowable on the day you ask?</p>
+
+  <dl class="stats cs-stats">
+    <div><dt>0.812</dt><dd>holdout average precision vs 0.604 prevalence</dd></div>
+    <div><dt>961</dt><dd>sellers in the future holdout window</dd></div>
+    <div><dt>3,432</dt><dd>point-in-time seller snapshots</dd></div>
+  </dl>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Marketplace teams want to review risky sellers before customers are hurt. The trap is that seller history is full of information from the future: reviews answered weeks later, orders delivered after the cutoff, outcomes that weren't observable yet. A model trained on that history looks great and predicts nothing. I built the dataset so every feature and label respects the date it would have been known.</p>
+  </section>
+
+  <section>
+    <h2>Point-in-time design</h2>
+    <ul>
+      <li><b>Data:</b> the public Olist Brazilian e-commerce release, with validated joins across orders, items, sellers and reviews.</li>
+      <li><b>Snapshots at 6 scheduled cutoffs.</b> Only orders delivered by the cutoff are kept; reviews with missing or later answer timestamps are masked.</li>
+      <li><b>Labels look forward:</b> purchases over the next 90 days, with outcomes observed through an extra 30-day grace period.</li>
+      <li><b>Mature labels only:</b> a snapshot can train the model only if its purchase and observation windows had closed by the evaluation cutoff.</li>
+      <li><b>Temporal holdout</b> at 2018-03-27, with a separate breakdown for sellers never seen in training.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <p>A class-weighted logistic regression on 8 lookback features. Average precision is reported against prevalence because the positive rate is high and moves between periods.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Temporal holdout (full Olist release)</th><th>Original pipeline</th><th>Fixed pipeline</th></tr></thead>
+      <tbody>
+        <tr><td>Training rows</td><td>2,435</td><td>1,604</td></tr>
+        <tr><td>Holdout sellers</td><td>953</td><td>961</td></tr>
+        <tr><td>Prevalence</td><td>0.603</td><td>0.604</td></tr>
+        <tr><td>Average precision</td><td>0.812</td><td><b>0.812</b></td></tr>
+        <tr><td>ROC-AUC</td><td>0.738</td><td>0.737</td></tr>
+        <tr><td>Unseen sellers (rows)</td><td>221</td><td>450</td></tr>
+        <tr><td>Unseen-seller average precision</td><td>0.747</td><td><b>0.787</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The comparison is part of the story. Moving from an earlier extract to the full Olist release, I found the original pipeline let training use snapshots whose outcome windows had not closed, and dropped delivered orders whose reviews were unavailable. Fixing both cut training rows from 2,435 to 1,604. Overall holdout performance held, and the unseen-seller group roughly doubled to 450 sellers, a stricter test of generalization. I kept the before-and-after numbers side by side, with source hashes and commands, rather than replacing them silently.</p>
+    <figure>
+      <img src="img/seller-retrospective-marketplace.png" alt="Streamlit marketplace overview showing retrospective seller-condition scores with an evaluation caveat banner." loading="lazy" width="1390" height="1395">
+      <figcaption>Diagnostic dashboard (FastAPI + Streamlit) with its evaluation caveat shown in the UI.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Beyond the classifier</h2>
+    <ul>
+      <li><b>Rolling validation</b> with monthly cutoffs and a fixed review capacity, which is closer to how a risk team would actually use scores.</li>
+      <li><b>Cox survival analysis</b> of time to adverse outcome, explicitly labeled as associational and in-sample.</li>
+      <li><b>Failure-aware serving:</b> artifacts publish all-or-nothing, missing or invalid state returns <code>503</code>, responses carry their evaluation scope, and production mode needs an operator key.</li>
+    </ul>
+  </section>
+
+  <section class="callout">
+    <h2>What this does not show</h2>
+    <p>This is a retrospective, observational study on public data. It does not establish prospective early warning, causal intervention benefit or savings. Snapshots repeat sellers across periods, excluded incomplete deliveries can bias observed risk, scores are uncalibrated, and the single holdout has no uncertainty interval.</p>
+  </section>
+
+  <section>
+    <h2>Stack</h2>
+    <p class="stack-line">Python · pandas · scikit-learn · LightGBM · lifelines · FastAPI · Streamlit · GitHub Actions</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/sachin2967/seller-quality-intelligence" target="_blank" rel="noopener">Code &amp; reports</a>
+      <a class="btn" href="https://github.com/sachin2967/seller-quality-intelligence/blob/master/temporal_benchmark_report.json" target="_blank" rel="noopener">Temporal benchmark report</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <a href="/projects/fraud-risk-scoring.html">← Fraud Risk Scoring</a>
+  <a href="/#projects">All projects</a>
+</footer>
+</body>
+</html>

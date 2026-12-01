@@ -139,3 +139,31 @@ a:hover { text-decoration: underline; }
   .research, .about, .more { grid-template-columns: 1fr; }
   .stats { gap: 24px; }
 }
+
+/* case studies */
+.cs { padding-top: 56px; padding-bottom: 40px; max-width: 820px; }
+.cs h1 { font-size: clamp(30px, 4.5vw, 44px); letter-spacing: -.025em; line-height: 1.15; margin: 0 0 16px; }
+.cs section { padding: 32px 0 8px; border-top: 1px solid var(--border); margin-top: 32px; }
+.cs h2 { font-size: 22px; margin: 0 0 12px; letter-spacing: -.01em; }
+.cs p, .cs li { color: var(--muted); }
+.cs ul { padding-left: 20px; }
+.cs li { margin-bottom: 8px; }
+.cs li b, .cs p b { color: var(--text); }
+.cs code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .9em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.cs-stats { margin: 32px 0 0; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+.cs table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.cs th, .cs td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.cs th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.cs td:not(:first-child), .cs th:not(:first-child) { text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; }
+.cs figure { margin: 24px 0; }
+.cs figure img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.cs figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fig-row figure { margin: 0; }
+.callout { background: var(--accent-soft); border-radius: 14px; padding: 24px !important; border-top: none !important; }
+.callout p { color: var(--text); margin: 0; }
+.stack-line { font-size: 15px; }
+.card .case { font-weight: 600; font-size: 15px; }
+.card .links { flex-wrap: wrap; }
+@media (max-width: 760px) { .fig-row { grid-template-columns: 1fr; } .cs { padding-top: 36px; } }

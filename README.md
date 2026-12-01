@@ -13,4 +13,4 @@ Plain static HTML and CSS with no build step. Edit `index.html` and `style.css`,
 3. At the registrar, add DNS records:
    - Apex domain: `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `www`: `CNAME` to `sachin2967.github.io`
-4. In repo Settings → Pages, set the custom domain and enable **Enforce HTTPS**.
+4. Open **Pages** in the repository settings, set the custom domain, and enable **Enforce HTTPS**.

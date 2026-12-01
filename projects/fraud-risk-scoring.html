@@ -20,24 +20,24 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="/">Sachin Yadav</a>
-    <nav><a href="/#projects">← All projects</a></nav>
+    <nav><a href="/#projects">All projects</a></nav>
   </div>
 </header>
 
 <main class="wrap cs">
   <p class="eyebrow">Case study · Applied ML + ML engineering</p>
   <h1>Fraud Risk Scoring Pipeline</h1>
-  <p class="lede">Finding 52 frauds among 42,721 transactions without drowning reviewers in false alerts, then serving the model so that every decision survives retries and restarts.</p>
+  <p class="lede">I compared two fraud models on 42,721 transactions, including 52 fraud cases. I also built a scoring API that keeps a record of each decision through retries and restarts.</p>
 
   <dl class="stats cs-stats">
-    <div><dt>46 → 10</dt><dd>false alerts at the same 39/52 frauds caught</dd></div>
+    <div><dt>46 to 10</dt><dd>false alerts. Both models caught 39 of 52 frauds.</dd></div>
     <div><dt>0.743</dt><dd>test average precision (prevalence 0.0012)</dd></div>
     <div><dt>1.8 ms</dt><dd>p95 in-process scoring incl. explanation</dd></div>
   </dl>
 
   <section>
     <h2>The problem</h2>
-    <p>Card fraud is rare (0.12% of transactions here), so accuracy and even ROC-AUC look excellent for almost any model. What matters operationally is how many real frauds you catch for each alert a human has to review. I framed the work around that trade-off and around a question most portfolio projects skip: <em>what happens to a decision once the model makes it?</em></p>
+    <p>Fraud accounts for 0.12% of these transactions. I compared how many frauds each model caught and how many false alerts a reviewer would have to investigate. I also tested whether the API recorded each decision reliably.</p>
   </section>
 
   <section>
@@ -61,7 +61,7 @@
         <tr><td>Frauds caught at validation-chosen threshold</td><td>39 / 52</td><td>39 / 52</td></tr>
         <tr><td>False alerts</td><td>46</td><td><b>10</b></td></tr>
         <tr><td>Precision</td><td>0.459</td><td><b>0.796</b></td></tr>
-        <tr><td>Validation AP gain vs champion</td><td>—</td><td>+0.031 (+0.005, +0.067)</td></tr>
+        <tr><td>Validation AP gain vs champion</td><td>N/A</td><td>+0.031 (+0.005, +0.067)</td></tr>
       </tbody>
     </table>
     </div>
@@ -82,7 +82,7 @@
   </section>
 
   <section>
-    <h2>Serving: decisions as durable records</h2>
+    <h2>How the API records decisions</h2>
     <ul>
       <li>Every score is committed to a SQLite ledger <em>before</em> the API acknowledges it.</li>
       <li>Retrying with the same ID and payload returns the original decision; reusing an ID with a different payload returns <code>409</code>.</li>
@@ -97,7 +97,7 @@
   </section>
 
   <section class="callout">
-    <h2>What this does not show</h2>
+    <h2>Limitations</h2>
     <p>The data is from 2013 with anonymized features, so nothing here validates current payment behavior or real monetary losses. The 20:1 miss-to-false-alert cost is an assumption. The test window had been inspected in earlier reports, so the v2 test figures are a re-evaluation; promotion rests on the validation gate, and the AP intervals overlap. The service is a single-host pilot, not a production system.</p>
   </section>
 
@@ -113,7 +113,7 @@
 
 <footer class="wrap footer">
   <span>© 2026 Sachin Yadav</span>
-  <a href="/projects/seller-quality.html">Next: Seller Quality Intelligence →</a>
+  <a href="/projects/seller-quality.html">Next: Seller Quality Intelligence</a>
 </footer>
 </body>
 </html>

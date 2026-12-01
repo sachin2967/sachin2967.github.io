@@ -20,14 +20,14 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="/">Sachin Yadav</a>
-    <nav><a href="/#projects">← All projects</a></nav>
+    <nav><a href="/#projects">All projects</a></nav>
   </div>
 </header>
 
 <main class="wrap cs">
   <p class="eyebrow">Case study · Applied data science</p>
   <h1>Seller Quality Intelligence</h1>
-  <p class="lede">Which marketplace sellers are heading for late deliveries, cancellations and bad reviews, judged using only what was knowable on the day you ask?</p>
+  <p class="lede">I used historical marketplace data to estimate which sellers were likely to have late deliveries, cancellations, or poor reviews. Each prediction uses the information available at the time.</p>
 
   <dl class="stats cs-stats">
     <div><dt>0.812</dt><dd>holdout average precision vs 0.604 prevalence</dd></div>
@@ -37,7 +37,7 @@
 
   <section>
     <h2>The problem</h2>
-    <p>Marketplace teams want to review risky sellers before customers are hurt. The trap is that seller history is full of information from the future: reviews answered weeks later, orders delivered after the cutoff, outcomes that weren't observable yet. A model trained on that history looks great and predicts nothing. I built the dataset so every feature and label respects the date it would have been known.</p>
+    <p>A seller’s order history can include deliveries and reviews that arrived after the scoring date. I built each snapshot from records available at its cutoff and used later outcomes to create the labels.</p>
   </section>
 
   <section>
@@ -68,7 +68,7 @@
       </tbody>
     </table>
     </div>
-    <p>The comparison is part of the story. Moving from an earlier extract to the full Olist release, I found the original pipeline let training use snapshots whose outcome windows had not closed, and dropped delivered orders whose reviews were unavailable. Fixing both cut training rows from 2,435 to 1,604. Overall holdout performance held, and the unseen-seller group roughly doubled to 450 sellers, a stricter test of generalization. I kept the before-and-after numbers side by side, with source hashes and commands, rather than replacing them silently.</p>
+    <p>When I moved to the full Olist release, I found that the original pipeline trained on snapshots before their outcome windows closed and dropped delivered orders without reviews. After fixing both issues, training rows fell from 2,435 to 1,604. Holdout average precision stayed at 0.812, and the number of holdout sellers absent from training rose from 221 to 450.</p>
     <figure>
       <img src="img/seller-retrospective-marketplace.png" alt="Streamlit marketplace overview showing retrospective seller-condition scores with an evaluation caveat banner." loading="lazy" width="1390" height="1395">
       <figcaption>Diagnostic dashboard (FastAPI + Streamlit) with its evaluation caveat shown in the UI.</figcaption>
@@ -76,7 +76,7 @@
   </section>
 
   <section>
-    <h2>Beyond the classifier</h2>
+    <h2>Additional checks</h2>
     <ul>
       <li><b>Rolling validation</b> with monthly cutoffs and a fixed review capacity, which is closer to how a risk team would actually use scores.</li>
       <li><b>Cox survival analysis</b> of time to adverse outcome, explicitly labeled as associational and in-sample.</li>
@@ -85,7 +85,7 @@
   </section>
 
   <section class="callout">
-    <h2>What this does not show</h2>
+    <h2>Limitations</h2>
     <p>This is a retrospective, observational study on public data. It does not establish prospective early warning, causal intervention benefit or savings. Snapshots repeat sellers across periods, excluded incomplete deliveries can bias observed risk, scores are uncalibrated, and the single holdout has no uncertainty interval.</p>
   </section>
 
@@ -100,7 +100,7 @@
 </main>
 
 <footer class="wrap footer">
-  <a href="/projects/fraud-risk-scoring.html">← Fraud Risk Scoring</a>
+  <a href="/projects/fraud-risk-scoring.html">Fraud Risk Scoring</a>
   <a href="/#projects">All projects</a>
 </footer>
 </body>

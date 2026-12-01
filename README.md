@@ -1,8 +1,8 @@
-# sachin2967.github.io
+﻿# sachin2967.github.io
 
 Personal portfolio site for Sachin Yadav: data science, ML engineering and LLM applications.
 
-Live at https://sachin2967.github.io/
+Live at https://sachinyadav.me/
 
 Plain static HTML and CSS with no build step. Edit `index.html` and `style.css`, then push to `main`.
 

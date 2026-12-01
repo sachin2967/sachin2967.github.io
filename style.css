@@ -167,3 +167,9 @@ a:hover { text-decoration: underline; }
 .card .case { font-weight: 600; font-size: 15px; }
 .card .links { flex-wrap: wrap; }
 @media (max-width: 760px) { .fig-row { grid-template-columns: 1fr; } .cs { padding-top: 36px; } }
+.paper-wide { grid-column: 1 / -1; }
+.paper .metrics { margin: 0 0 12px; }
+.paper .scope { font-size: 13px; font-style: italic; margin: 0; }
+.exp p { margin: 0 0 6px; color: var(--text); }
+.exp ul { margin: 0 0 18px; padding-left: 20px; }
+.exp li { color: var(--muted); font-size: 15px; margin-bottom: 4px; }

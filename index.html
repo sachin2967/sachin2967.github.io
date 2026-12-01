@@ -175,6 +175,17 @@
     <h2>Research</h2>
   </div>
   <div class="research">
+    <article class="paper paper-wide">
+      <span class="tag">M.Tech thesis · IIT Kharagpur · 2026</span>
+      <h3>CAPO: Cost-Aware Preference Optimisation for Energy-Efficient UAV Mission Planning</h3>
+      <p class="authors">Department of Artificial Intelligence, supervised by Dr. Arnab Sarkar.</p>
+      <p>Planning energy-efficient routes for a UAV under task deadlines, wind, battery limits and partial charging. I built a MILP benchmark in Gurobi, then trained a physics-informed Transformer in PyTorch on the solver’s trajectories using behavioral cloning, feasibility-focused DPO and a cost-aware preference objective. Nine methods were compared on 240 held-out simulated missions.</p>
+      <ul class="metrics">
+        <li>Strict feasibility rose from <b>42.1%</b> (behavioral cloning) to <b>56.3%</b> (DPO) to <b>72.9%</b> (CAPO), with <b>70 ms</b> inference</li>
+        <li>Using the model to warm-start Gurobi cut mean solve time from <b>143.8 s → 13.0 s</b>, with every plan still feasible</li>
+      </ul>
+      <p class="scope">Scope: synthetic missions, a single UAV and simulated winds; no hardware validation.</p>
+    </article>
     <article class="paper">
       <span class="tag">Peer-reviewed · ECRTS 2025</span>
       <h3>A Multi-UAV Router and Scheduler for Executing Spatially Scattered Real-Time Tasks</h3>
@@ -211,10 +222,17 @@
 <section id="about" class="wrap section about">
   <div>
     <h2>About</h2>
-    <p>I studied at IIT Kharagpur in a five-year dual degree, finishing with an M.Tech in Artificial Intelligence. My thesis combined PyTorch with Gurobi-based optimization, and my research on multi-UAV scheduling was published at ECRTS 2025.</p>
+    <p>I studied at IIT Kharagpur in a five-year dual degree, finishing with an M.Tech in Artificial Intelligence. My thesis trained a Transformer on Gurobi solver trajectories to plan UAV missions, and my research on multi-UAV scheduling was published at ECRTS 2025.</p>
     <p>I care about the parts of data science that decide whether a model can be trusted: reproducible data preparation, validation that respects time, meaningful baselines, calibrated thresholds, automated tests, and being explicit about limitations.</p>
     <h3>Experience</h3>
-    <p class="exp"><b>Backend &amp; API Development Intern</b>, Smart10x · May–Jul 2025</p>
+    <div class="exp">
+      <p><b>Backend &amp; API Development Intern</b>, Smart10x · May–Jul 2025</p>
+      <ul>
+        <li>Built Flask REST ingestion APIs for 5,000+ news articles a month, with search, filtering and indexing for analytics.</li>
+        <li>Normalized 10,000+ company records from Excel into structured JSON behind summary and detail endpoints.</li>
+        <li>Deployed on Render with PostgreSQL and SQLAlchemy; added API-key auth, domain validation and LLM summaries.</li>
+      </ul>
+    </div>
   </div>
   <div class="skills">
     <h3>Toolkit</h3>

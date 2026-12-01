@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sachin Yadav · Data Scientist</title>
+<meta name="description" content="Sachin Yadav — data scientist and ML engineer (IIT Kharagpur). Leakage-aware model evaluation, reliable ML services, model monitoring and agentic analytics.">
+<meta property="og:title" content="Sachin Yadav · Data Scientist">
+<meta property="og:description" content="Applied ML, ML engineering and LLM applications — projects with honest evaluation and tested code.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><text x='16' y='22' font-size='16' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>SY</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Sachin Yadav</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#more">More work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero wrap">
+  <p class="eyebrow">Data Scientist · Applied ML · ML Engineering · LLM Applications</p>
+  <h1>I build ML systems that are evaluated honestly and engineered to be trusted.</h1>
+  <p class="lede">IIT Kharagpur graduate (M.Tech, Artificial Intelligence). I work across the full loop:
+    leakage-aware evaluation on time-ordered data, reliable scoring APIs, drift monitoring, and agentic analytics with
+    verifiable tools. Every project ships with tests, CI and a written account of what its numbers do <em>not</em> show.</p>
+  <div class="cta">
+    <a class="btn primary" href="#projects">View projects</a>
+    <a class="btn" href="https://github.com/sachin2967" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://doi.org/10.4230/LIPIcs.ECRTS.2025.4" target="_blank" rel="noopener">ECRTS 2025 paper</a>
+  </div>
+  <dl class="stats">
+    <div><dt>5</dt><dd>flagship ML projects</dd></div>
+    <div><dt>200+</dt><dd>automated tests across them</dd></div>
+    <div><dt>1</dt><dd>peer-reviewed publication</dd></div>
+  </dl>
+</section>
+
+<section id="projects" class="wrap section">
+  <div class="section-head">
+    <h2>Featured projects</h2>
+    <p>Each is an independent repository with its own data pipeline, tests and CI. Results below are held-out evaluations; limitations are stated in each README.</p>
+  </div>
+
+  <div class="filters" role="tablist" aria-label="Filter projects">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="ds">Applied data science</button>
+    <button class="chip" data-filter="mlops">ML engineering</button>
+    <button class="chip" data-filter="genai">LLMs &amp; agents</button>
+  </div>
+
+  <div class="grid">
+
+    <article class="card" data-tags="ds mlops">
+      <div class="card-top">
+        <h3>Fraud Risk Scoring Pipeline</h3>
+        <span class="tag">Classification · Serving</span>
+      </div>
+      <p>Chronological fraud benchmark on public card transactions, plus a durable scoring API that commits decisions before acknowledging, deduplicates retries, attributes delayed labels and exports monitoring cohorts.</p>
+      <ul class="metrics">
+        <li><b>0.743</b> average precision (tuned LightGBM) vs 0.708 logistic baseline, at 0.12% fraud prevalence</li>
+        <li><b>46 → 10</b> false positives at the same 39 frauds caught on the held-out window</li>
+        <li>~69 req/s, P95 178 ms in an authenticated local replay that survived a forced restart</li>
+      </ul>
+      <p class="scope">Scope: historical 2013 data; a local pilot, not live payment authorization.</p>
+      <div class="stack">Python · LightGBM · scikit-learn · FastAPI · SQLite · Docker · GitHub Actions</div>
+      <a class="link" href="https://github.com/sachin2967/fraud-risk-scoring-pipeline" target="_blank" rel="noopener">Code &amp; benchmark →</a>
+    </article>
+
+    <article class="card" data-tags="ds">
+      <div class="card-top">
+        <h3>Seller Quality Intelligence</h3>
+        <span class="tag">Temporal ML · Survival</span>
+      </div>
+      <p>Predicts which marketplace sellers will deliver poor outcomes using only information observable at each cutoff (Olist data). Six scheduled cutoffs, rolling studies, calibration and survival analysis.</p>
+      <ul class="metrics">
+        <li><b>0.812</b> average precision vs 0.604 prevalence on a 961-seller future holdout</li>
+        <li>Point-in-time features with an outcome grace period to prevent label leakage</li>
+        <li>Unseen-seller subset evaluated separately (450 sellers)</li>
+      </ul>
+      <p class="scope">Scope: retrospective public-data study; no causal or ROI claims.</p>
+      <div class="stack">Python · pandas · scikit-learn · LightGBM · lifelines · FastAPI</div>
+      <a class="link" href="https://github.com/sachin2967/seller-quality-intelligence" target="_blank" rel="noopener">Code &amp; report →</a>
+    </article>
+
+    <article class="card" data-tags="mlops">
+      <div class="card-top">
+        <h3>Model Monitoring &amp; Drift Platform</h3>
+        <span class="tag">MLOps · Statistics</span>
+      </div>
+      <p>Drift detection with PSI, KS, Wasserstein, categorical chi-square and missingness checks, tested on controlled scenarios against a fitted model. Includes a fraud-window endpoint with training-only reference validation.</p>
+      <ul class="metrics">
+        <li><b>6</b> designed drift scenarios exercising every detector</li>
+        <li>Shows a concept-drift failure with <b>no PSI alert</b>: why input checks alone aren’t enough</li>
+        <li>Separates feature/score drift from mature-label performance metrics</li>
+      </ul>
+      <p class="scope">Scope: synthetic experiments; not a measure of production alert rates.</p>
+      <div class="stack">Python · SciPy · scikit-learn · pandas · FastAPI · Streamlit</div>
+      <a class="link" href="https://github.com/sachin2967/model-monitoring-drift-platform" target="_blank" rel="noopener">Code &amp; evaluation →</a>
+    </article>
+
+    <article class="card" data-tags="genai">
+      <div class="card-top">
+        <h3>Google ADK Multi-Agent Analyst</h3>
+        <span class="tag">Agents · MCP</span>
+      </div>
+      <p>Planner → executor → verifier agents built on Google ADK. The executor answers commerce questions only through a separate read-only MCP server exposing parameterized aggregates, with no free-form SQL or code execution.</p>
+      <ul class="metrics">
+        <li><b>4/4</b> tool outputs match independent SQL on the seeded fixture</li>
+        <li>End-to-end test covers ADK → MCP → SQLite → ADK</li>
+        <li>Request bounds, LLM call limits and deadlines for safe serving</li>
+      </ul>
+      <p class="scope">Scope: synthetic database; small held-out question set.</p>
+      <div class="stack">Python · Google ADK · Gemini · FastMCP · SQLite</div>
+      <a class="link" href="https://github.com/sachin2967/google-adk-multi-agent-analyst" target="_blank" rel="noopener">Code →</a>
+    </article>
+
+    <article class="card" data-tags="genai">
+      <div class="card-top">
+        <h3>LeetCode Knowledge System</h3>
+        <span class="tag">Recommendation · RAG</span>
+      </div>
+      <p>Local-first practice mentor: a 28-concept prerequisite graph, learner profiles built from evidence, ranked problem recommendations and progressive, retrieval-grounded hints.</p>
+      <ul class="metrics">
+        <li><b>28</b>-concept prerequisite DAG drives what to practice next</li>
+        <li>Progressive hints that reveal less than a full solution</li>
+        <li>FastAPI + Streamlit, optional local LLM via Ollama</li>
+      </ul>
+      <p class="scope">Scope: small hand-judged ranking set; human review pending.</p>
+      <div class="stack">Python · FastAPI · Streamlit · Ollama</div>
+      <a class="link" href="https://github.com/sachin2967/leetcode-knowledge-system" target="_blank" rel="noopener">Code →</a>
+    </article>
+
+    <article class="card" data-tags="genai">
+      <div class="card-top">
+        <h3>PersonaMatch</h3>
+        <span class="tag">Recommender · NLP</span>
+      </div>
+      <p>Hybrid recommender over 56,780 cleaned public profiles combining MiniLM essay embeddings with lifestyle and age similarity, and feedback-based re-ranking.</p>
+      <ul class="metrics">
+        <li>Semantic + attribute hybrid scoring</li>
+        <li>Interactive feedback loop re-ranks results</li>
+      </ul>
+      <p class="scope">Scope: heuristic weights; match quality not formally evaluated.</p>
+      <div class="stack">Python · Sentence Transformers · Streamlit</div>
+      <div class="links">
+        <a class="link" href="https://personamatch.streamlit.app/" target="_blank" rel="noopener">Live demo →</a>
+        <a class="link" href="https://github.com/sachin2967/PersonaMatch" target="_blank" rel="noopener">Code →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="research" class="wrap section">
+  <div class="section-head">
+    <h2>Research</h2>
+  </div>
+  <div class="research">
+    <article class="paper">
+      <span class="tag">Peer-reviewed · ECRTS 2025</span>
+      <h3>A Multi-UAV Router and Scheduler for Executing Spatially Scattered Real-Time Tasks</h3>
+      <p class="authors">S. Mukherjee, <b>S. Yadav</b>, Y. A. Kumar, A. Sarkar. 37th Euromicro Conference on Real-Time Systems, LIPIcs 335, 2025.</p>
+      <p>Scheduling deadline-constrained periodic and aperiodic tasks across UAV routes, evaluated through simulations of fleet size and algorithm runtime.</p>
+      <a class="link" href="https://doi.org/10.4230/LIPIcs.ECRTS.2025.4" target="_blank" rel="noopener">Read the paper (DOI) →</a>
+    </article>
+    <article class="paper">
+      <span class="tag">Optimization · C++17</span>
+      <h3>DP-Based UAV Charge Scheduling</h3>
+      <p>Dynamic-programming solver for energy-aware charging and detour decisions on fixed routes, with a reproducible running example, experiment drivers and CSV results.</p>
+      <a class="link" href="https://github.com/sachin2967/DP-UAV-Charge-Scheduling" target="_blank" rel="noopener">Code →</a>
+    </article>
+  </div>
+</section>
+
+<section id="more" class="wrap section">
+  <div class="section-head">
+    <h2>More work</h2>
+  </div>
+  <ul class="more">
+    <li><a href="https://github.com/sachin2967/verdict-ai" target="_blank" rel="noopener">Verdict AI</a><span>Educational RAG app over Indian legal texts: Flask, LangChain, FAISS, Gemini. Not legal advice.</span></li>
+    <li><a href="https://github.com/sachin2967/Image-Clustering" target="_blank" rel="noopener">Image Clustering</a><span>CIFAR-10 clustering on ResNet-50 vs CLIP features with PCA, K-Means, GMM and t-SNE.</span></li>
+    <li><a href="https://github.com/sachin2967/Mumbai-Rainfall-Prediction-MLvsDL" target="_blank" rel="noopener">Mumbai Rainfall Prediction</a><span>Classical ML vs neural nets for next-day rain; Random Forest reached 0.915 test ROC-AUC.</span></li>
+    <li><a href="https://sachin2967.github.io/deep-ml/" target="_blank" rel="noopener">Deep-ML</a><span>Hand-written ML and math solutions with an interactive site.</span></li>
+    <li><a href="https://github.com/sachin2967/least-squares-mnist" target="_blank" rel="noopener">Least-Squares MNIST</a><span>From-scratch least-squares baseline for digit classification.</span></li>
+    <li><a href="https://github.com/sachin2967/student-performance-prediction" target="_blank" rel="noopener">Student Performance Prediction</a><span>UCI student-outcome classification experiment.</span></li>
+    <li><a href="https://whiteboard-mocha-alpha.vercel.app/" target="_blank" rel="noopener">Browser Whiteboard</a><span>Canvas drawing, shape editing, undo/redo and PNG export (live demo).</span></li>
+    <li><a href="https://github.com/sachin2967/CryptoTrackr-App" target="_blank" rel="noopener">CryptoTrackr</a><span>React dashboard for crypto market data and historical charts.</span></li>
+  </ul>
+  <p class="all-repos"><a href="https://github.com/sachin2967?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub →</a></p>
+</section>
+
+<section id="about" class="wrap section about">
+  <div>
+    <h2>About</h2>
+    <p>I studied at IIT Kharagpur in a five-year dual degree, finishing with an M.Tech in Artificial Intelligence. My thesis combined PyTorch with Gurobi-based optimization, and my research on multi-UAV scheduling was published at ECRTS 2025.</p>
+    <p>I care about the parts of data science that decide whether a model can be trusted: reproducible data preparation, validation that respects time, meaningful baselines, calibrated thresholds, automated tests, and being explicit about limitations.</p>
+    <h3>Experience</h3>
+    <p class="exp"><b>Backend &amp; API Development Intern</b>, Smart10x · May–Jul 2025</p>
+  </div>
+  <div class="skills">
+    <h3>Toolkit</h3>
+    <dl>
+      <dt>Languages</dt><dd>Python, SQL, C++, JavaScript</dd>
+      <dt>ML &amp; data</dt><dd>scikit-learn, LightGBM, PyTorch, pandas, NumPy, SciPy, Sentence Transformers</dd>
+      <dt>Methods</dt><dd>Temporal validation, calibration, survival analysis, drift detection, optimization (dynamic programming, Gurobi)</dd>
+      <dt>LLMs &amp; agents</dt><dd>Google ADK, MCP, LangChain, RAG, FAISS</dd>
+      <dt>Engineering</dt><dd>FastAPI, Flask, SQLAlchemy, Docker, GitHub Actions, Streamlit, React</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="contact" class="wrap section contact">
+  <h2>Let’s talk</h2>
+  <p>I’m looking for data scientist and ML engineer roles. The quickest way to reach me is through GitHub.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/sachin2967" target="_blank" rel="noopener">GitHub · sachin2967</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap footer">
+  <span>© <span id="yr">2026</span> Sachin Yadav</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.card');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    const f = c.dataset.filter;
+    cards.forEach(card => {
+      card.hidden = !(f === 'all' || card.dataset.tags.split(' ').includes(f));
+    });
+  }));
+</script>
+</body>
+</html>

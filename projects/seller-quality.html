@@ -31,7 +31,7 @@
 
   <dl class="stats cs-stats">
     <div><dt>0.812</dt><dd>holdout average precision vs 0.604 prevalence</dd></div>
-    <div><dt>961</dt><dd>sellers in the future holdout window</dd></div>
+    <div><dt>961</dt><dd>seller snapshots in the later holdout window</dd></div>
     <div><dt>3,432</dt><dd>point-in-time seller snapshots</dd></div>
   </dl>
 
@@ -59,16 +59,16 @@
       <thead><tr><th>Temporal holdout (full Olist release)</th><th>Original pipeline</th><th>Fixed pipeline</th></tr></thead>
       <tbody>
         <tr><td>Training rows</td><td>2,435</td><td>1,604</td></tr>
-        <tr><td>Holdout sellers</td><td>953</td><td>961</td></tr>
+        <tr><td>Holdout seller snapshots</td><td>953</td><td>961</td></tr>
         <tr><td>Prevalence</td><td>0.603</td><td>0.604</td></tr>
         <tr><td>Average precision</td><td>0.812</td><td><b>0.812</b></td></tr>
         <tr><td>ROC-AUC</td><td>0.738</td><td>0.737</td></tr>
-        <tr><td>Unseen sellers (rows)</td><td>221</td><td>450</td></tr>
+        <tr><td>Snapshots from sellers absent from training</td><td>221</td><td>450</td></tr>
         <tr><td>Unseen-seller average precision</td><td>0.747</td><td><b>0.787</b></td></tr>
       </tbody>
     </table>
     </div>
-    <p>When I moved to the full Olist release, I found that the original pipeline trained on snapshots before their outcome windows closed and dropped delivered orders without reviews. After fixing both issues, training rows fell from 2,435 to 1,604. Holdout average precision stayed at 0.812, and the number of holdout sellers absent from training rose from 221 to 450.</p>
+    <p>When I moved to the full Olist release, I found that the original pipeline trained on snapshots before their outcome windows closed and dropped delivered orders without reviews. After fixing both issues, training rows fell from 2,435 to 1,604. Holdout average precision stayed at 0.812, and the number of holdout snapshots from sellers absent from training rose from 221 to 450.</p>
     <figure>
       <img src="img/seller-retrospective-marketplace.png" alt="Streamlit marketplace overview showing retrospective seller-condition scores with an evaluation caveat banner." loading="lazy" width="1390" height="1395">
       <figcaption>Diagnostic dashboard (FastAPI + Streamlit) with its evaluation caveat shown in the UI.</figcaption>

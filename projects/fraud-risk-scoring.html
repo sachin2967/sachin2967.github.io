@@ -44,7 +44,7 @@
     <h2>Data and evaluation design</h2>
     <ul>
       <li><b>Data:</b> the public ULB/Worldline card-fraud dataset (OpenML 1597, checksum-verified), two days of anonymized 2013 transactions.</li>
-      <li><b>Chronological 70/15/15 split.</b> Time is used only for ordering, never as a feature. Model and threshold are chosen on validation; the test window is held back.</li>
+      <li><b>Chronological 70/15/15 split.</b> Time is used only for ordering, never as a feature. The model and threshold are selected on validation data. The original test window was reused for the v2 comparison.</li>
       <li><b>Metrics that respect the base rate:</b> average precision reported against prevalence, plus ROC-AUC, Brier score, the confusion matrix and bootstrap confidence intervals.</li>
       <li><b>Promotion gate:</b> a challenger only replaces the champion if it wins on validation data, with a paired bootstrap interval on the gain.</li>
     </ul>

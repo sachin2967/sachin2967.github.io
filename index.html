@@ -38,7 +38,7 @@
 <section class="hero wrap">
   <p class="eyebrow">Data Scientist · Applied ML</p>
   <h1>Sachin Yadav</h1>
-  <p class="lede">I’m a data scientist at Bandhan Bank in Kolkata. My projects include a card fraud scoring API, a tool for detecting model drift, and an assistant that answers questions about marketplace data.</p>
+  <p class="lede">I’m a data scientist at Bandhan Bank in Kolkata. My portfolio projects include a card fraud scoring API, a model drift monitor, and an analytics assistant for a simulated marketplace.</p>
   <div class="cta">
     <a class="btn primary" href="#projects">View projects</a>
     <a class="btn" href="https://www.linkedin.com/in/sachinjyadav" target="_blank" rel="noopener">LinkedIn</a>
@@ -75,9 +75,9 @@
       </div>
       <p>Chronological fraud benchmark on public card transactions, plus a durable scoring API that commits decisions before acknowledging, deduplicates retries, attributes delayed labels and exports monitoring cohorts.</p>
       <ul class="metrics">
-        <li><b>0.743</b> average precision (tuned LightGBM) vs 0.708 logistic baseline, at 0.12% fraud prevalence</li>
-        <li>False positives fell from <b>46 to 10</b> on the held-out data. Both models caught 39 frauds.</li>
-        <li>~69 req/s, P95 178 ms in an authenticated local replay that survived a forced restart</li>
+        <li><b>0.743</b> average precision (tuned LightGBM) vs 0.708 for logistic regression, at 0.12% fraud prevalence</li>
+        <li>False positives fell from <b>46 to 10</b> when I revisited the historical test window. Both models detected 39 of 52 fraud cases.</li>
+        <li>Median HTTP p95 of <b>42.1 ms</b> across three local replay runs with SQLite writer reuse</li>
       </ul>
       <p class="scope">Scope: historical 2013 data; a local pilot, not live payment authorization.</p>
       <div class="stack">Python · LightGBM · scikit-learn · FastAPI · SQLite · Docker · GitHub Actions</div>
@@ -89,11 +89,11 @@
         <h3>Seller Quality Intelligence</h3>
         <span class="tag">Temporal ML · Survival</span>
       </div>
-      <p>Predicts which marketplace sellers will deliver poor outcomes using only information observable at each cutoff (Olist data). Six scheduled cutoffs, rolling studies, calibration and survival analysis.</p>
+      <p>Estimates the risk of late deliveries, cancellations, or poor reviews using public Olist data available at each cutoff. The study covers six cutoffs, rolling evaluation, and survival analysis.</p>
       <ul class="metrics">
-        <li><b>0.812</b> average precision vs 0.604 prevalence on a 961-seller future holdout</li>
+        <li><b>0.812</b> average precision vs 0.604 prevalence across 961 seller snapshots in a later holdout</li>
         <li>Point-in-time features with an outcome grace period to prevent label leakage</li>
-        <li>Unseen-seller subset evaluated separately (450 sellers)</li>
+        <li>Separate evaluation on 450 snapshots from sellers absent from training</li>
       </ul>
       <p class="scope">Scope: retrospective public-data study; no causal or ROI claims.</p>
       <div class="stack">Python · pandas · scikit-learn · LightGBM · lifelines · FastAPI</div>
@@ -123,11 +123,11 @@
       </div>
       <p>Three Google ADK agents plan queries, fetch results, and check answers to commerce questions. The executor uses a read-only MCP server with fixed, parameterized queries.</p>
       <ul class="metrics">
-        <li><b>4/4</b> tool outputs match independent SQL on the seeded fixture</li>
+        <li>Tool outputs matched independently written SQL on <b>8 of 8</b> supported fixture questions when given the expected arguments</li>
         <li>An end-to-end test checks that the agent gets the expected results from SQLite through MCP.</li>
         <li>Request bounds, LLM call limits and deadlines for safe serving</li>
       </ul>
-      <p class="scope">Scope: synthetic database; small held-out question set.</p>
+      <p class="scope">Scope: the documented offline check measures tool outputs on a synthetic database.</p>
       <div class="stack">Python · Google ADK · Gemini · FastMCP · SQLite</div>
       <a class="link" href="https://github.com/sachin2967/google-adk-multi-agent-analyst" target="_blank" rel="noopener">Code</a>
     </article>
@@ -208,7 +208,7 @@
   <ul class="more">
     <li><a href="https://github.com/sachin2967/verdict-ai" target="_blank" rel="noopener">Verdict AI</a><span>Educational RAG app over Indian legal texts: Flask, LangChain, FAISS, Gemini. Not legal advice.</span></li>
     <li><a href="https://github.com/sachin2967/Image-Clustering" target="_blank" rel="noopener">Image Clustering</a><span>CIFAR-10 clustering on ResNet-50 vs CLIP features with PCA, K-Means, GMM and t-SNE.</span></li>
-    <li><a href="https://github.com/sachin2967/Mumbai-Rainfall-Prediction-MLvsDL" target="_blank" rel="noopener">Mumbai Rainfall Prediction</a><span>Classical ML vs neural nets for next-day rain; Random Forest reached 0.915 test ROC-AUC.</span></li>
+    <li><a href="https://github.com/sachin2967/Mumbai-Rainfall-Prediction-MLvsDL" target="_blank" rel="noopener">Mumbai Rainfall Prediction</a><span>Compared classical ML with a neural network for next-day rain classification. Random Forest reached 0.915 ROC-AUC on the project’s test split.</span></li>
     <li><a href="https://github.com/sachin2967/deep-ml" target="_blank" rel="noopener">Deep-ML solutions</a><span>My solutions to ML, math and SQL problems on deep-ml.com, synced automatically as I solve them.</span></li>
     <li><a href="https://github.com/sachin2967/least-squares-mnist" target="_blank" rel="noopener">Least-Squares MNIST</a><span>From-scratch least-squares baseline for digit classification.</span></li>
     <li><a href="https://github.com/sachin2967/student-performance-prediction" target="_blank" rel="noopener">Student Performance Prediction</a><span>UCI student-outcome classification experiment.</span></li>
@@ -221,7 +221,7 @@
 <section id="about" class="wrap section about">
   <div>
     <h2>About</h2>
-    <p>I’m a Data Scientist at Bandhan Bank in Kolkata. Before that I studied at IIT Kharagpur in a five-year dual degree, finishing with an M.Tech in Artificial Intelligence. My thesis trained a Transformer on Gurobi solver trajectories to plan UAV missions, and my research on multi-UAV scheduling was published at ECRTS 2025.</p>
+    <p>I’m a data scientist at Bandhan Bank in Kolkata. I completed a five-year dual degree in civil engineering and artificial intelligence at IIT Kharagpur. My thesis trained a Transformer on Gurobi solver trajectories to plan UAV missions, and my research on multi-UAV scheduling was published at ECRTS 2025.</p>
     <h3>Experience</h3>
     <div class="exp">
       <p><b>Data Scientist</b>, Bandhan Bank · Jun 2026–present · Kolkata</p>
@@ -231,14 +231,13 @@
       <ul>
         <li>Built Flask REST ingestion APIs for 5,000+ news articles a month, with search, filtering and indexing for analytics.</li>
         <li>Normalized 10,000+ company records from Excel into structured JSON behind summary and detail endpoints.</li>
-        <li>Deployed on Render with PostgreSQL and SQLAlchemy; added API-key auth, domain validation and LLM summaries.</li>
+        <li>Deployed services on Render with PostgreSQL and SQLAlchemy. Added API key authentication, domain validation, and LLM summaries.</li>
       </ul>
     </div>
     <h3>Education</h3>
     <div class="exp">
-      <p><b>M.Tech, Artificial Intelligence, Machine Learning &amp; Applications</b> · IIT Kharagpur · 2024–2026</p>
-      <p><b>B.Tech, Civil Engineering</b> · IIT Kharagpur · 2021–2025</p>
-      <p class="note">Five-year dual degree.</p>
+      <p><b>Five-year dual degree</b> · IIT Kharagpur · 2021–2026</p>
+      <p class="note">B.Tech in Civil Engineering and M.Tech in Artificial Intelligence.</p>
     </div>
     <h3>Certifications</h3>
     <ul class="certs">

@@ -121,13 +121,12 @@
         <h3>Google ADK Multi-Agent Analyst</h3>
         <span class="tag">Agents · MCP</span>
       </div>
-      <p>Three Google ADK agents plan queries, fetch results, and check answers to commerce questions. The executor uses a read-only MCP server with fixed, parameterized queries.</p>
+      <p>I compared a single Google ADK agent with a planner, executor and verifier workflow. Both use the same read-only MCP analytics tools.</p>
       <ul class="metrics">
-        <li>Tool outputs matched independently written SQL on <b>8 of 8</b> supported fixture questions when given the expected arguments</li>
-        <li>An end-to-end test checks that the agent gets the expected results from SQLite through MCP.</li>
-        <li>Request bounds, LLM call limits and deadlines for safe serving</li>
+        <li>Single agent passed <b>57 of 66</b> trials. The three-agent workflow passed <b>50 of 65</b> scored trials, with one provider error.</li>
+        <li>The three-agent workflow used <b>1.89×</b> the tokens per scored trial.</li>
       </ul>
-      <p class="scope">Scope: the documented offline check measures tool outputs on a synthetic database.</p>
+      <p class="scope">Scope: one provider, 33 authored questions on synthetic data and two complete repeats.</p>
       <div class="stack">Python · Google ADK · Gemini · FastMCP · SQLite</div>
       <a class="link" href="https://github.com/sachin2967/google-adk-multi-agent-analyst" target="_blank" rel="noopener">Code</a>
     </article>

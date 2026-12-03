@@ -89,7 +89,7 @@
       <li>Labels arrive later with a declared source and are attributed to the original decision, then exported in bounded cohorts to my <a href="https://github.com/sachin2967/model-monitoring-drift-platform">monitoring platform</a>.</li>
       <li>Production mode requires an operator key, a trusted model SHA-256 and persistent state; the container runs as non-root.</li>
     </ul>
-    <p>An authenticated local replay (300 requests, concurrency 4) ran at about 69 req/s with P95 178 ms, and predictions and labels survived a forced process restart. That <b>missed my 50 ms P95 target</b>; durable writes dominate, which is the next thing to optimize.</p>
+    <p>Reusing the SQLite writer reduced the median of three HTTP p95 measurements from <b>57.3 ms to 42.1 ms</b> compared with the writer queue alone. All three writer-reuse runs met the 50 ms local target. Each run used one worker, four concurrent clients and 300 historical transactions. All six matched runs preserved retry identity, decisions and labels through a forced restart. <a href="https://github.com/sachin2967/fraud-risk-scoring-pipeline/pull/11">Read the replay method and timings</a>.</p>
     <figure>
       <img src="img/fraud-fraud-scoring-demo.png" alt="Streamlit dashboard for scoring a transaction and viewing the decision and reason codes." loading="lazy" width="1390" height="1280">
       <figcaption>Local dashboard for scoring and inspecting decisions.</figcaption>

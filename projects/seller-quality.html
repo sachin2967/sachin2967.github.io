@@ -85,6 +85,14 @@
   </section>
 
   <section class="callout">
+    <h2>What a fixed review budget buys</h2>
+    <p>Across 11 retrospective monthly cutoffs, the logistic regression queue averaged
+       <b>95.0% precision</b> and <b>21.0% recall</b> at 100 reviews per month.
+       Default LightGBM averaged 90.0% precision, and a historical late-delivery-rate
+       rule averaged 60.3%. A fixed score threshold overshot the 50-seller budget in
+       all six test windows. Ranking sellers within each cohort keeps the review
+       count within capacity. <a href="https://github.com/sachin2967/seller-quality-intelligence/pull/6">See the rolling comparison and uncertainty intervals</a>.</p>
+
     <h2>Limitations</h2>
     <p>This is a retrospective, observational study on public data. It does not establish prospective early warning, causal intervention benefit or savings. Snapshots repeat sellers across periods, excluded incomplete deliveries can bias observed risk, scores are uncalibrated, and the single holdout has no uncertainty interval.</p>
   </section>
